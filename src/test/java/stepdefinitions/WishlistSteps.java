@@ -33,12 +33,20 @@ public class WishlistSteps {
 
     @When("I add {int} books to the wishlist")
     public void addBooksToWishlist(int count) {
-        List<String> productUrls = searchPage.getProductUrls(count);
-        for (String url : productUrls) {
+        int added = 0;
+        for (String url : searchPage.getAllProductUrls()) {
+            if (added == count) {
+                break;
+            }
             productDetailsPage.open(url);
-            context.addSelectedProduct(productDetailsPage.readProduct());
-            productDetailsPage.addToWishlist();
+            if (productDetailsPage.hasWishlistButton()) {
+                context.addSelectedProduct(productDetailsPage.readProduct());
+                productDetailsPage.addToWishlist();
+                added++;
+            }
         }
+        Assert.assertEquals(added, count,
+                "Could not find enough books that can be added to the wishlist");
     }
 
     @Then("the wishlist should contain {int} products")
