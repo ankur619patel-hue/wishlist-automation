@@ -21,10 +21,10 @@ public class WishlistPage extends BasePage {
     }
 
     public void open() {
+        waitForNotificationToDisappear();
         click(WISHLIST_LINK);
         wait.until(ExpectedConditions.urlContains("wishlist"));
     }
-
     public List<String> getProductNames() {
         List<String> names = new ArrayList<>();
         try {

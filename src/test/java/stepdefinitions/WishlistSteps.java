@@ -33,8 +33,11 @@ public class WishlistSteps {
 
     @When("I add {int} books to the wishlist")
     public void addBooksToWishlist(int count) {
+        List<String> urls = searchPage.getAllProductUrls();
+        context.setSearchResultUrls(urls);
+
         int added = 0;
-        for (String url : searchPage.getAllProductUrls()) {
+        for (String url : urls) {
             if (added == count) {
                 break;
             }

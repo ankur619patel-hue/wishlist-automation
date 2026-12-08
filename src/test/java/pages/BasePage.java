@@ -33,4 +33,7 @@ public abstract class BasePage {
     protected String getText(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText().trim();
     }
+    protected void waitForNotificationToDisappear() {
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector("div.bar-notification")));
+    }
 }

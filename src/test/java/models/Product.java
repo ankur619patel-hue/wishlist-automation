@@ -6,11 +6,13 @@ public class Product {
 
     private final String name;
     private final BigDecimal unitPrice;
+    private final String productUrl;
     private int quantity = 1;
 
-    public Product(String name, BigDecimal unitPrice) {
+    public Product(String name, BigDecimal unitPrice, String productUrl) {
         this.name = name;
         this.unitPrice = unitPrice;
+        this.productUrl = productUrl;
     }
 
     public String getName() {
@@ -19,6 +21,10 @@ public class Product {
 
     public BigDecimal getUnitPrice() {
         return unitPrice;
+    }
+
+    public String getProductUrl() {
+        return productUrl;
     }
 
     public int getQuantity() {
