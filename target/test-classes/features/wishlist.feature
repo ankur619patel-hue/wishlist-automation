@@ -7,3 +7,6 @@ Feature: Wishlist management
     When I search for products containing "Book"
     And I add 2 books to the wishlist
     Then the wishlist should contain 2 products
+    When I move all wishlist products to the cart
+    Then the cart should contain the 2 selected books
+    When I update the quantity of the first product to 2

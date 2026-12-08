@@ -13,6 +13,8 @@ public class WishlistPage extends BasePage {
 
     private static final By WISHLIST_LINK = By.cssSelector("a.ico-wishlist");
     private static final By PRODUCT_NAMES = By.cssSelector("td.product a");
+    private static final By ADD_TO_CART_CHECKBOXES = By.name("addtocart");
+    private static final By ADD_TO_CART_BUTTON = By.name("addtocartbutton");
 
     public WishlistPage(WebDriver driver) {
         super(driver);
@@ -34,5 +36,16 @@ public class WishlistPage extends BasePage {
             names.add(element.getText().trim());
         }
         return names;
+    }
+
+    public void moveAllToCart() {
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(ADD_TO_CART_CHECKBOXES));
+        for (WebElement checkbox : driver.findElements(ADD_TO_CART_CHECKBOXES)) {
+            if (!checkbox.isSelected()) {
+                checkbox.click();
+            }
+        }
+        click(ADD_TO_CART_BUTTON);
+        wait.until(ExpectedConditions.urlContains("cart"));
     }
 }
