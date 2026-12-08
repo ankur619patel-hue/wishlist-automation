@@ -10,3 +10,8 @@ Feature: Wishlist management
     When I move all wishlist products to the cart
     Then the cart should contain the 2 selected books
     When I update the quantity of the first product to 2
+        Then the cart subtotal should match the calculated total
+    When I apply an invalid coupon code "INVALID123"
+    Then the coupon error message should be displayed
+    When I log out
+    Then I should be logged out successfully
